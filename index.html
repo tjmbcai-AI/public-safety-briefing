@@ -155,7 +155,7 @@ function quietReload(why){try{sessionStorage.setItem("tj-nosplash","1");sessionS
 <style id="who-gate-css">html.who-gate body>*:not(#onb){visibility:hidden}</style>
 <script data-who-early>
 /* 처음 온 사람(이름을 아직 안 고른 기기)은 시작 화면 대신 '안녕하세요'부터 */
-(function(){try{if(/\/(archive|reports)\//.test(location.pathname)||location.protocol==="file:")return;if(!localStorage.getItem("tj-who2")){document.documentElement.classList.add("who-on","who-gate");sessionStorage.setItem("tj-nosplash","1")}}catch(e){}})();
+(function(){try{if(/\/(archive|reports)\//.test(location.pathname)||location.protocol==="file:")return;var w=null;try{w=JSON.parse(localStorage.getItem("tj-who2")||"null")}catch(e){}if(!(w&&w.v===1)){document.documentElement.classList.add("who-on","who-gate");sessionStorage.setItem("tj-nosplash","1")}}catch(e){}})();
 </script>
 </head>
 <body class="has-desk">
@@ -878,6 +878,31 @@ html.who-gate #splash{display:none}
 #onb #o-done.play .o-ok svg{stroke-dashoffset:0}
 #onb #o-done h1{margin-top:28px}
 #onb #o-done h1,#onb #o-done .o-lead{transition-delay:.45s}
+#onb .o-otp{display:flex;gap:10px;margin-top:32px}
+#onb .o-otp input{flex:1;min-width:0;height:62px;border:0;border-radius:14px;background:var(--o-fill);text-align:center;font:700 26px/1 var(--font);color:var(--o-ink);outline:none;caret-color:var(--o-brand);transition:box-shadow .2s,background .2s,transform .2s var(--o-spring);-webkit-appearance:none;appearance:none;padding:0}
+#onb .o-otp input:focus{background:var(--o-bg);box-shadow:inset 0 0 0 2px var(--o-brand)}
+#onb .o-otp input.f{transform:scale(1.05)}
+#onb .o-otp.bad input{box-shadow:inset 0 0 0 2px var(--o-red);animation:o-shake .4s}
+#onb .o-otp.busy input{opacity:.5}
+@keyframes o-shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+#onb .o-meta{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font:500 14px/1 var(--font);color:var(--o-sub)}
+#onb .o-meta button,#onb .o-link{border:0;background:none;font:500 14px/1 var(--font);color:var(--o-brand);padding:8px 0;cursor:pointer}
+#onb .o-link{display:block;margin:14px auto 0;color:var(--o-sub)}
+#onb .o-msg{min-height:22px;margin-top:12px;font:500 14px/1.5 var(--font);color:var(--o-red);word-break:keep-all}
+#onb .o-msg.info{color:var(--o-sub)}
+#onb .o-mail{display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:var(--o-fill);border-radius:999px;padding:9px 13px;font:500 14px/1 var(--font);color:var(--o-ink2)}
+#onb .o-mail svg{width:16px;height:16px;color:#8B95A1}
+#onb .o-card{margin-top:28px;background:var(--o-fill);border-radius:18px;padding:18px;display:flex;gap:14px;align-items:center}
+#onb .o-card .o-av{background:var(--o-bg)}
+#onb .o-steps{margin:22px 0 0;padding:0;list-style:none;color:var(--o-sub);font:500 14.5px/1.6 var(--font);letter-spacing:-.2px}
+#onb .o-steps li{display:flex;gap:10px;margin-top:8px}
+#onb .o-steps b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--o-fill);color:var(--o-ink2);font:700 12px/22px var(--font);text-align:center}
+#onb .o-grow{flex:1}
+#onb .o-hour{width:72px;height:72px;border-radius:50%;background:var(--o-fill);display:grid;place-items:center;margin:0 auto}
+#onb .o-hour svg{width:34px;height:34px;color:var(--o-brand);animation:o-tilt 2.4s ease-in-out infinite}
+@keyframes o-tilt{0%,40%{transform:rotate(0)}50%,90%{transform:rotate(180deg)}100%{transform:rotate(180deg)}}
+#onb #o-wait{text-align:center;justify-content:center}
+#onb #o-wait h1{margin-top:24px}
 @media (prefers-reduced-motion:reduce){#onb *,#onb *::before,#onb *::after{transition-duration:.01ms!important;animation:none!important}}
 .who-btn{margin-left:auto;display:inline-flex;align-items:center;font:500 12px/1 var(--font);color:rgba(255,255,255,.78);background:none;border:0;padding:6px 4px;cursor:pointer;white-space:nowrap}
 .brandrow .who-btn + .help-btn{margin-left:4px}
@@ -888,13 +913,13 @@ html.who-gate #splash{display:none}
    고른 이름은 이 기기에 기억(tj-who2). 사이트를 열 때·탭을 옮길 때 구글 시트에 한 줄씩 남김. 지난 업데이트·PC 파일 미리보기는 제외. */
 (function () {
   if (/\/(archive|reports)\//.test(location.pathname) || location.protocol === "file:") return;
-  var API = "https://script.google.com/macros/s/AKfycbwm00-tJLrVXAkLHsuJAepdcis16TbJHNbtWWQFc4SWQ1nG1Yu2Va3uZrkpIArBBNcDQg/exec";
+  var API = "https://script.google.com/macros/s/AKfycbz5KW4FBQJHXRcPoxrqKpmWveaacHcsR0CoP0Q572CcxC1EErgvX7tF_vGd108VvSUTUQ/exec";
   var KEY = "tj-who2", TABS = { home: "한눈에", incident: "사건사고", mon: "3사 비교", paper: "조간 체크", seoul: "전국 송출" };
   var root = document.documentElement;
   function get(k, s) { try { return (s ? sessionStorage : localStorage).getItem(k); } catch (e) { return null; } }
   function set(k, v, s) { try { (s ? sessionStorage : localStorage).setItem(k, v); } catch (e) {} }
   function del(k, s) { try { (s ? sessionStorage : localStorage).removeItem(k); } catch (e) {} }
-  function me() { try { return JSON.parse(get(KEY) || "null"); } catch (e) { return null; } }
+  function me() { try { var m = JSON.parse(get(KEY) || "null"); return m && m.v === 1 ? m : null; } catch (e) { return null; } }
   del("tj-who");
   var ua = navigator.userAgent || "";
   var device = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua)) ? "휴대폰" : "PC";
@@ -935,10 +960,14 @@ html.who-gate #splash{display:none}
     nx.classList.remove("out"); nx.style.transform = dir < 0 ? "translateX(-24px)" : "";
     requestAnimationFrame(function () { nx.style.transform = ""; nx.classList.add("on"); setTimeout(function () { nx.classList.add("play"); }, 40); });
     if (id === "who") { setTimeout(function () { try { $("#o-q").focus({ preventScroll: true }); } catch (e) {} }, 420); warm(); }
+    if (id === "code" && dir > 0) startCode(true);
+    if (id === "ask") { $("#o-acard").innerHTML = av(pickd) + '<div><div class="o-nm">' + esc(pickd.n) + '</div><div class="o-og">' + esc(pickd.o) + "</div></div>"; $("#o-amsg").textContent = ""; }
+    if (id === "wait") { $("#o-wt").textContent = pickd.n + " 님, 신청했어요"; poll(true); }
+    if (id !== "wait") stopPoll();
     if (id === "done") { setTimeout(function () { buzz("ok"); }, 380); $("#o-dt").innerHTML = "반가워요,<br>" + esc(pickd.n) + " 님"; setTimeout(finish, 2000); }
   }
   function go(id) { stack.push(id); show(id, 1); }
-  function back() { if (stack.length > 1) { stack.pop(); show(stack[stack.length - 1], -1); } else if (change) closeBox(); }
+  function back() { clearInterval(timer); if (stack.length > 1) { stack.pop(); show(stack[stack.length - 1], -1); } else if (change) closeBox(); }
   function warm() { try { fetch(API + "?act=find&q=").catch(function () {}); } catch (e) {} }
 
   var TIP = '<div class="o-tip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="2" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5" stroke-linecap="round"/></svg><span>초성만 입력해도 찾아요 <kbd>ㄱ</kbd><kbd>ㅇ</kbd><kbd>ㅁ</kbd> 처럼<br>성을 빼고 이름만 입력해도 돼요</span></div>';
@@ -975,6 +1004,70 @@ html.who-gate #splash{display:none}
   }
   function unsheet() { $(".o-dim").classList.remove("on"); $(".o-sheet").classList.remove("on"); }
 
+  var DEV = get("tj-dev"); if (!DEV) { DEV = (Date.now().toString(36) + Math.random().toString(36).slice(2, 12)).replace(/[^a-z0-9]/g, ""); set("tj-dev", DEV); }
+  function api(q) { return fetch(API + "?" + q + "&d=" + encodeURIComponent(device)).then(function (r) { return r.json(); }); }
+  function enc(s) { return encodeURIComponent(s); }
+  function verified(how) {
+    var first = !me(); set(KEY, JSON.stringify({ n: pickd.n, o: pickd.o, t: Date.now(), v: 1, by: how })); del("tj-pend");
+    label(); send(first ? visitKind : "이름 바꿈"); go("done");
+  }
+  var timer = null, left = 0;
+  function msg(t, info) { var m = $("#o-msg"); m.textContent = t || ""; m.className = "o-msg" + (info ? " info" : ""); }
+  function startCode(fresh) {
+    var ins = [].slice.call(box.querySelectorAll("#o-otp input"));
+    ins.forEach(function (x) { x.value = ""; }); $("#o-otp").classList.remove("bad", "busy"); msg("");
+    if (!ins[0].__w) ins.forEach(function (el, i) {
+      el.__w = 1;
+      el.addEventListener("input", function () {
+        var v = el.value.replace(/\D/g, "");
+        if (v.length > 1) { v.split("").slice(0, 6 - i).forEach(function (c, j) { if (ins[i + j]) ins[i + j].value = c; }); } else el.value = v;
+        el.classList.add("f"); setTimeout(function () { el.classList.remove("f"); }, 160);
+        $("#o-otp").classList.remove("bad"); if (v) msg("");
+        var nx = ins.filter(function (x) { return !x.value; })[0]; if (nx) nx.focus(); else check(ins);
+      });
+      el.addEventListener("keydown", function (e) { if (e.key === "Backspace" && !el.value && ins[i - 1]) { ins[i - 1].value = ""; ins[i - 1].focus(); } });
+    });
+    setTimeout(function () { try { ins[0].focus({ preventScroll: true }); } catch (e) {} }, 450);
+    if (fresh) sendCode();
+  }
+  function tick() { var t = $("#o-tm"); if (!t) return; t.textContent = left > 0 ? Math.floor(left / 60) + ":" + ("0" + left % 60).slice(-2) : (left === 0 ? "시간이 지났어요" : ""); }
+  function sendCode() {
+    clearInterval(timer); left = -1; tick(); $("#o-mto").textContent = "보내는 중…";
+    api("act=send&n=" + enc(pickd.n)).then(function (r) {
+      if (r.m) $("#o-mto").textContent = r.m;
+      if (r.ok) { left = 300; msg("메일이 안 보이면 스팸함도 확인해 주세요", true); }
+      else if (r.e === "wait") { left = 300; msg("방금 보냈어요. 30초 뒤에 다시 받을 수 있어요", true); }
+      else if (r.e === "many") { msg("1시간에 5번까지 받을 수 있어요. 잠시 뒤에 다시 해 주세요"); }
+      else { $("#o-mto").textContent = "회사 메일"; msg("메일을 보내지 못했어요. 잠시 뒤에 다시 받아 주세요"); }
+      tick(); if (left > 0) timer = setInterval(function () { left--; tick(); if (left <= 0) clearInterval(timer); }, 1000);
+    }, function () { $("#o-mto").textContent = "회사 메일"; msg("연결이 안 돼요. 인터넷을 확인하고 다시 받아 주세요"); });
+  }
+  function check(ins) {
+    var v = ins.map(function (x) { return x.value; }).join(""); if (v.length < 6) return;
+    var o = $("#o-otp"); o.classList.add("busy"); ins.forEach(function (x) { x.blur(); });
+    api("act=verify&n=" + enc(pickd.n) + "&code=" + v).then(function (r) {
+      o.classList.remove("busy");
+      if (r.ok) { clearInterval(timer); verified("메일"); return; }
+      buzz("soft"); o.classList.remove("bad"); void o.offsetWidth; o.classList.add("bad");
+      ins.forEach(function (x) { x.value = ""; }); ins[0].focus();
+      msg(r.e === "wrong" ? "인증번호가 맞지 않아요 (" + r.left + "번 더 할 수 있어요)" : r.e === "expired" ? "시간이 지났어요. 다시 받아 주세요" : r.e === "locked" ? "여러 번 틀렸어요. 새 번호를 다시 받아 주세요" : "확인하지 못했어요. 다시 해 주세요");
+    }, function () { o.classList.remove("busy"); msg("연결이 안 돼요. 다시 입력해 주세요"); ins.forEach(function (x) { x.value = ""; }); ins[0].focus(); });
+  }
+  var pollT = null;
+  function stopPoll() { clearInterval(pollT); pollT = null; }
+  function poll(now) {
+    stopPoll();
+    var run = function (manual) {
+      api("act=status&n=" + enc(pickd.n) + "&id=" + DEV).then(function (r) {
+        if (r.ok && r.a) { stopPoll(); verified("승인"); return; }
+        if (r.e === "noapply") { del("tj-pend"); stopPoll(); go("ask"); return; }
+        if (manual) { $("#o-wmsg").textContent = "아직 확인 중이에요. 승인되면 바로 열려요"; buzz("soft"); }
+      }, function () { if (manual) $("#o-wmsg").textContent = "연결이 안 돼요. 잠시 뒤에 다시 확인해 주세요"; });
+    };
+    if (now) run(false);
+    pollT = setInterval(function () { if (!document.hidden) run(false); }, 20000);
+    $("#o-check").onclick = function () { buzz(); run(true); };
+  }
   function build(startAt) {
     if (box) return;
     root.classList.add("who-on");
@@ -984,6 +1077,14 @@ html.who-gate #splash{display:none}
       '<section class="o-scr" id="o-who"><button type="button" class="o-back" aria-label="' + (change ? "닫기" : "뒤로") + '">' + (change ? ICON_X : ICON_BACK) + '</button><h1>' + (change ? "누구신가요?" : "안녕하세요!<br>누구신가요?") + '</h1><p class="o-lead">이름을 입력해 주세요</p>' +
         '<div class="o-search"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="o-q" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="이름 또는 초성" aria-label="이름 검색"><button type="button" class="clr" aria-label="지우기"><svg viewBox="0 0 12 12" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></button></div>' +
         '<div class="o-res" id="o-res"></div></section>' +
+      '<section class="o-scr" id="o-code"><button type="button" class="o-back" aria-label="뒤로">' + ICON_BACK + '</button><h1>회사 메일로 보낸<br>인증번호를 입력해 주세요</h1><div><span class="o-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><span id="o-mto">보내는 중…</span></span></div>' +
+        '<div class="o-otp" id="o-otp">' + new Array(7).join('<input inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="인증번호">') + '</div>' +
+        '<div class="o-meta"><span id="o-tm"></span><button type="button" id="o-re">다시 받기</button></div><div class="o-msg" id="o-msg"></div></section>' +
+      '<section class="o-scr" id="o-ask"><button type="button" class="o-back" aria-label="뒤로">' + ICON_BACK + '</button><h1>담당자 확인 후<br>바로 쓸 수 있어요</h1><p class="o-lead">회사 메일이 아직 등록되지 않았어요.<br>이용 신청을 보내 주시면 확인해 드릴게요.</p>' +
+        '<div class="o-card" id="o-acard"></div><ol class="o-steps"><li><b>1</b><span>이용 신청을 보내요</span></li><li><b>2</b><span>보도국 AI전환TF가 확인해요</span></li><li><b>3</b><span>승인되면 이 화면이 저절로 열려요</span></li></ol><div class="o-grow"></div>' +
+        '<div class="o-msg" id="o-amsg"></div><button type="button" class="o-cta" id="o-apply">이용 신청하기</button></section>' +
+      '<section class="o-scr" id="o-wait"><div class="o-hour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/></svg></div><h1 id="o-wt">신청했어요</h1><p class="o-lead">승인되면 이 화면이 저절로 열려요.<br>창을 닫았다가 나중에 다시 열어도 돼요.</p><div class="o-msg info" id="o-wmsg"></div>' +
+        '<div style="margin-top:28px"><button type="button" class="o-cta gray" id="o-check">승인됐는지 확인</button><button type="button" class="o-link" id="o-other">다른 이름으로 하기</button></div></section>' +
       '<section class="o-scr" id="o-done"><div class="o-ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1 class="o-fade" id="o-dt"></h1><p class="o-lead o-fade">이 기기에서는 다시 묻지 않을게요</p></section>' +
       '</div><div class="o-dim"></div><div class="o-sheet" role="dialog" aria-modal="true"><div class="o-grab"></div><div id="o-sav"></div><h2 id="o-sq"></h2><div class="o-og" id="o-sog"></div><div class="o-btns"><button type="button" class="o-cta gray" id="o-no">아니에요</button><button type="button" class="o-cta" id="o-yes">네, 맞아요</button></div></div>';
     document.body.appendChild(box);
@@ -995,9 +1096,20 @@ html.who-gate #splash{display:none}
     $("#o-no").onclick = function () { buzz("soft"); unsheet(); setTimeout(function () { $("#o-q").focus(); }, 300); };
     $("#o-yes").onclick = function () {
       buzz(); var b = $("#o-yes"); b.innerHTML = '<span class="o-spin"></span>';
-      // (회사 메일 인증번호는 메일 주소를 받으면 이 자리에 들어감)
-      setTimeout(function () { unsheet(); b.textContent = "네, 맞아요"; var first = !me(); set(KEY, JSON.stringify({ n: pickd.n, o: pickd.o, t: Date.now() })); label(); send(first ? visitKind : "이름 바꿈"); go("done"); }, 600);
+      setTimeout(function () { unsheet(); b.textContent = "네, 맞아요"; go(pickd.v === "mail" ? "code" : "ask"); }, 450);
     };
+    $("#o-re").onclick = function () { buzz("soft"); sendCode(); };
+    $("#o-apply").onclick = function () {
+      buzz(); var b = $("#o-apply"); b.innerHTML = '<span class="o-spin"></span>';
+      api("act=apply&n=" + enc(pickd.n) + "&id=" + DEV).then(function (r) {
+        b.textContent = "이용 신청하기";
+        if (r.ok && r.a) { verified("승인"); return; }
+        if (r.ok) { set("tj-pend", JSON.stringify({ n: pickd.n, o: pickd.o, p: pickd.p || "" })); go("wait"); return; }
+        $("#o-amsg").textContent = "신청하지 못했어요. 다시 시도해 주세요";
+      }, function () { b.textContent = "이용 신청하기"; $("#o-amsg").textContent = "연결이 안 돼요. 인터넷을 확인하고 다시 시도해 주세요"; });
+    };
+    $("#o-other").onclick = function () { buzz("soft"); del("tj-pend"); stopPoll(); stack = ["who"]; show("who", -1); };
+    document.addEventListener("visibilitychange", function () { if (!document.hidden && pollT && box) $("#o-check") && poll(true); });
     box.addEventListener("scroll", function () { box.scrollTop = 0; });
     $("#o-res").innerHTML = TIP;
     stack = [startAt]; show(startAt, 1);
@@ -1023,7 +1135,10 @@ html.who-gate #splash{display:none}
   function init() {
     lastTab = tab(); label();
     if (me()) { send(visitKind); return; }
-    change = false; build("hello");
+    change = false;
+    var pend = null; try { pend = JSON.parse(get("tj-pend") || "null"); } catch (e) {}
+    if (pend && pend.n) { pickd = pend; build("wait"); return; }
+    build("hello");
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
