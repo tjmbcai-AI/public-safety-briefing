@@ -240,7 +240,7 @@ async function find(q) {
   try { r = CACHE[key] || (CACHE[key] = await fetch(FIND_URL + "?act=find&q=" + encodeURIComponent(q)).then((x) => x.json())); } catch (e) { r = null; delete CACHE[key]; }
   if (my !== seq) return;
   if (!r) { $("#res").innerHTML = `<div class="empty"><b>잠시 연결이 안 돼요</b><p>조금 뒤에 다시 입력해 주세요</p></div>`; return; }
-  if (!r.r.length) { $("#res").innerHTML = `<div class="empty"><div class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div><b>찾는 분이 없어요</b><p>등록된 분만 이용할 수 있어요.<br>보도국 AI전환TF에 문의해 주세요.</p></div>`; return; }
+  if (!r.r.length) { $("#res").innerHTML = `<div class="empty"><div class="em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div><b>찾는 분이 없어요</b><p>등록된 분만 이용할 수 있어요.<br>AI전환TF에 문의해 주세요.</p></div>`; return; }
   const qn = q.replace(/\s/g, "").length;
   $("#res").innerHTML = r.r.map((p, i) => `<button class="row" style="animation-delay:${i * 40}ms" data-i="${i}">${av(p)}<div><div class="nm">${esc(p.n.slice(0, p.at))}<em>${esc(p.n.slice(p.at, p.at + qn))}</em>${esc(p.n.slice(p.at + qn))}</div><div class="og">${esc(p.o)}</div></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>`).join("");
   $("#res").onclick = (e) => { const b = e.target.closest(".row"); if (b) openSheet(r.r[+b.dataset.i]); };

@@ -903,6 +903,10 @@ html.who-gate #splash{display:none}
 @keyframes o-tilt{0%,40%{transform:rotate(0)}50%,90%{transform:rotate(180deg)}100%{transform:rotate(180deg)}}
 #onb #o-wait{text-align:center;justify-content:center}
 #onb #o-wait h1{margin-top:24px}
+#onb.o-menu{background:transparent}
+#onb h1,#onb h2{display:block;border:0;padding:0;color:inherit;text-align:inherit}
+#onb .o-sheet .o-acts{display:flex;flex-direction:column;gap:8px;margin-top:24px}
+#onb .o-cta.red{background:var(--o-fill);color:var(--o-red)}
 @media (prefers-reduced-motion:reduce){#onb *,#onb *::before,#onb *::after{transition-duration:.01ms!important;animation:none!important}}
 .who-btn{margin-left:auto;display:inline-flex;align-items:center;font:500 12px/1 var(--font);color:rgba(255,255,255,.78);background:none;border:0;padding:6px 4px;cursor:pointer;white-space:nowrap}
 .brandrow .who-btn + .help-btn{margin-left:4px}
@@ -967,7 +971,7 @@ html.who-gate #splash{display:none}
     if (id === "done") { setTimeout(function () { buzz("ok"); }, 380); $("#o-dt").innerHTML = "반가워요,<br>" + esc(pickd.n) + " 님"; setTimeout(finish, 2000); }
   }
   function go(id) { stack.push(id); show(id, 1); }
-  function back() { clearInterval(timer); if (stack.length > 1) { stack.pop(); show(stack[stack.length - 1], -1); } else if (change) closeBox(); }
+  function back() { clearInterval(timer); if (stack.length > 1) { stack.pop(); show(stack[stack.length - 1], -1); } else if (change) closeBox(); else if (stack[0] !== "hello") { stack = ["hello"]; show("hello", -1); } }
   function warm() { try { fetch(API + "?act=find&q=").catch(function () {}); } catch (e) {} }
 
   var TIP = '<div class="o-tip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8B95A1" stroke-width="2" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5" stroke-linecap="round"/></svg><span>초성만 입력해도 찾아요 <kbd>ㄱ</kbd><kbd>ㅇ</kbd><kbd>ㅁ</kbd> 처럼<br>성을 빼고 이름만 입력해도 돼요</span></div>';
@@ -990,7 +994,7 @@ html.who-gate #splash{display:none}
   }
   function list(q, r) {
     var res = $("#o-res");
-    if (!r || !r.r || !r.r.length) { res.innerHTML = '<div class="o-empty"><div class="em">' + ICON_Q + '</div><b>찾는 분이 없어요</b><p>등록된 분만 이용할 수 있어요.<br>보도국 AI전환TF에 문의해 주세요.</p></div>'; return; }
+    if (!r || !r.r || !r.r.length) { res.innerHTML = '<div class="o-empty"><div class="em">' + ICON_Q + '</div><b>찾는 분이 없어요</b><p>등록된 분만 이용할 수 있어요.<br>AI전환TF에 문의해 주세요.</p></div>'; return; }
     res.innerHTML = r.r.map(function (p, i) {
       var a = p.at || 0, n = q.length;
       return '<button type="button" class="o-row" style="animation-delay:' + i * 40 + 'ms" data-i="' + i + '">' + av(p) + '<div><div class="o-nm">' + esc(p.n.slice(0, a)) + "<em>" + esc(p.n.slice(a, a + n)) + "</em>" + esc(p.n.slice(a + n)) + '</div><div class="o-og">' + esc(p.o) + '</div></div><svg class="o-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>';
@@ -1008,7 +1012,7 @@ html.who-gate #splash{display:none}
   function api(q) { return fetch(API + "?" + q + "&d=" + encodeURIComponent(device)).then(function (r) { return r.json(); }); }
   function enc(s) { return encodeURIComponent(s); }
   function verified(how) {
-    var first = !me(); set(KEY, JSON.stringify({ n: pickd.n, o: pickd.o, t: Date.now(), v: 1, by: how })); del("tj-pend");
+    var first = !me(); set(KEY, JSON.stringify({ n: pickd.n, o: pickd.o, p: pickd.p || "", t: Date.now(), v: 1, by: how })); del("tj-pend");
     label(); send(first ? visitKind : "이름 바꿈"); go("done");
   }
   var timer = null, left = 0;
@@ -1081,7 +1085,7 @@ html.who-gate #splash{display:none}
         '<div class="o-otp" id="o-otp">' + new Array(7).join('<input inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="인증번호">') + '</div>' +
         '<div class="o-meta"><span id="o-tm"></span><button type="button" id="o-re">다시 받기</button></div><div class="o-msg" id="o-msg"></div></section>' +
       '<section class="o-scr" id="o-ask"><button type="button" class="o-back" aria-label="뒤로">' + ICON_BACK + '</button><h1>담당자 확인 후<br>바로 쓸 수 있어요</h1><p class="o-lead">회사 메일이 아직 등록되지 않았어요.<br>이용 신청을 보내 주시면 확인해 드릴게요.</p>' +
-        '<div class="o-card" id="o-acard"></div><ol class="o-steps"><li><b>1</b><span>이용 신청을 보내요</span></li><li><b>2</b><span>보도국 AI전환TF가 확인해요</span></li><li><b>3</b><span>승인되면 이 화면이 저절로 열려요</span></li></ol><div class="o-grow"></div>' +
+        '<div class="o-card" id="o-acard"></div><ol class="o-steps"><li><b>1</b><span>이용 신청을 보내요</span></li><li><b>2</b><span>AI전환TF가 확인해요</span></li><li><b>3</b><span>승인되면 이 화면이 저절로 열려요</span></li></ol><div class="o-grow"></div>' +
         '<div class="o-msg" id="o-amsg"></div><button type="button" class="o-cta" id="o-apply">이용 신청하기</button></section>' +
       '<section class="o-scr" id="o-wait"><div class="o-hour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/></svg></div><h1 id="o-wt">신청했어요</h1><p class="o-lead">승인되면 이 화면이 저절로 열려요.<br>창을 닫았다가 나중에 다시 열어도 돼요.</p><div class="o-msg info" id="o-wmsg"></div>' +
         '<div style="margin-top:28px"><button type="button" class="o-cta gray" id="o-check">승인됐는지 확인</button><button type="button" class="o-link" id="o-other">다른 이름으로 하기</button></div></section>' +
@@ -1122,15 +1126,36 @@ html.who-gate #splash{display:none}
   }
   function finish() { if (box && stack[stack.length - 1] === "done") { closeBox(); window.scrollTo(0, 0); } }
 
+  // 머리말 '○○○ 님'을 누르면: 다른 이름으로 바꾸기 / 로그아웃
+  function menu() {
+    var m = me(); if (!m || box) return;
+    buzz("soft");
+    var w = document.createElement("div"); w.id = "onb"; w.className = "o-menu"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-label", "내 이름");
+    w.innerHTML = '<div class="o-dim"></div><div class="o-sheet"><div class="o-grab"></div>' + av({ n: m.n, p: m.p }) + "<h2>" + esc(m.n) + ' 님</h2><div class="o-og">' + esc(m.o || "") + "</div>" +
+      '<div class="o-acts"><button type="button" class="o-cta gray" data-a="change">다른 이름으로 바꾸기</button><button type="button" class="o-cta red" data-a="out">로그아웃</button></div></div>';
+    document.body.appendChild(w); root.classList.add("who-on");
+    var dim = w.querySelector(".o-dim"), sh = w.querySelector(".o-sheet");
+    requestAnimationFrame(function () { requestAnimationFrame(function () { dim.classList.add("on"); sh.classList.add("on"); }); });
+    function shut(then) { dim.classList.remove("on"); sh.classList.remove("on"); setTimeout(function () { if (w.parentNode) w.parentNode.removeChild(w); if (!box) root.classList.remove("who-on"); if (then) then(); }, 380); }
+    dim.onclick = function () { shut(); };
+    w.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(); });
+    w.querySelector('[data-a="change"]').onclick = function () { buzz(); shut(function () { change = true; build("who"); }); };
+    w.querySelector('[data-a="out"]').onclick = function () {
+      buzz(); send("로그아웃");
+      del(KEY); del("tj-pend"); set("tj-out", "1", true);
+      shut(function () { location.reload(); });
+    };
+    setTimeout(function () { try { w.querySelector('[data-a="change"]').focus({ preventScroll: true }); } catch (e) {} }, 400);
+  }
   function label() {
     var row = document.querySelector("header .brandrow"); if (!row) return;
     var b = row.querySelector(".who-btn"), m = me();
     if (!m) { if (b) b.remove(); return; }
-    if (!b) { b = document.createElement("button"); b.type = "button"; b.className = "who-btn"; b.title = "이름 바꾸기"; b.onclick = function () { change = true; build("who"); };
+    if (!b) { b = document.createElement("button"); b.type = "button"; b.className = "who-btn"; b.title = "이름 바꾸기 · 로그아웃"; b.onclick = menu;
       var help = row.querySelector(".help-btn"); help ? row.insertBefore(b, help) : row.appendChild(b); }
     b.textContent = m.n + " 님";
   }
-  window.tjWho = function () { change = true; build("who"); };
+  window.tjWho = menu;
 
   function init() {
     lastTab = tab(); label();
@@ -1138,6 +1163,7 @@ html.who-gate #splash{display:none}
     change = false;
     var pend = null; try { pend = JSON.parse(get("tj-pend") || "null"); } catch (e) {}
     if (pend && pend.n) { pickd = pend; build("wait"); return; }
+    if (get("tj-out", true)) { del("tj-out", true); build("who"); return; }
     build("hello");
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
