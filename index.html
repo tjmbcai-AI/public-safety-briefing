@@ -805,7 +805,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=
 (function () {
   if (/\/(archive|reports)\//.test(location.pathname) || location.protocol === "file:") return;
   var LOG_URL = "https://script.google.com/macros/s/AKfycby1pgZq54pOp7u9L4VFf_VZ0E0RzcksIzgR9yd4riYkV5I32MeeW_-EmQe1TrFgMpfvDg/exec";
-  var NAMES = ["최기웅", "김윤미", "이승섭", "김성국", "고병권", "김광연", "김지혜", "김지훈", "문은선", "박선진", "이교선", "이혜현", "전효정"];
+  var NAMES = (function (a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; })(["이혜현", "김성국", "최기웅", "문은선", "김지훈", "고병권", "이승섭", "김윤미", "박선진", "전효정", "김광연", "이교선", "김지혜"]); // 열 때마다 순서가 바뀜
   var KEY = "tj-who", TABS = { home: "한눈에", incident: "사건사고", mon: "3사 비교", paper: "조간 체크", seoul: "전국 송출" };
   function get(k, s) { try { return (s ? sessionStorage : localStorage).getItem(k); } catch (e) { return null; } }
   function set(k, v, s) { try { (s ? sessionStorage : localStorage).setItem(k, v); } catch (e) {} }
@@ -842,7 +842,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=
       '<p class="lead">이름을 한 번만 골라 주세요. 이 ' + (device === "PC" ? "PC" : "휴대폰") + '에 기억해 두고 다시 묻지 않아요.</p>' +
       '<div class="grid">' + NAMES.map(function (n) { return '<button type="button">' + n + "</button>"; }).join("") + "</div>" +
       '<div class="own"><input type="text" maxlength="20" placeholder="명단에 없으면 이름 입력" aria-label="이름 직접 입력"><button type="button">확인</button></div>' +
-      '<p class="note">누가 언제 쓰는지 알아보려고 이름별 접속 기록(시각·기기·본 탭)을 보도국 AI전환TF 구글 시트에 남깁니다.</p>' +
       '<button type="button" class="later">' + (change ? "닫기" : "나중에") + "</button></div>";
     document.body.appendChild(box);
     [].forEach.call(box.querySelectorAll(".grid button"), function (b) { b.onclick = function () { pick(b.textContent); }; });
