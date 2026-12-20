@@ -1,0 +1,29 @@
+{
+ "name": "대전MBC 오늘의 기자수첩",
+ "short_name": "기자수첩",
+ "id": "/public-safety-briefing/",
+ "start_url": "/public-safety-briefing/",
+ "scope": "/public-safety-briefing/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#5B14D0",
+ "lang": "ko",
+ "icons": [
+  {
+   "src": "img/icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
